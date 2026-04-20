@@ -1,0 +1,24 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "8000:8000"
+    # If you want persistence for models/data inside the container, uncomment:
+    # volumes:
+    #   - ./backend/data:/app/backend/data
+    #   - ./backend/models:/app/backend/models
+    #   - ./backend/security:/app/backend/security
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+      args:
+        # Browser will call your host-mapped backend at localhost:8000
+        VITE_API_BASE: http://localhost:8000
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
